@@ -1329,7 +1329,7 @@ fn unsigned_amount_div_by_amount() {
 #[test]
 fn unsigned_amount_div_by_amount_zero() {
     let res = sat(1897) / Amount::ZERO;
-    assert!(res.into_result().is_err());
+    assert!(res.to_result().is_err());
 }
 
 #[test]
@@ -1345,7 +1345,7 @@ fn signed_amount_div_by_amount() {
 #[test]
 fn signed_amount_div_by_amount_zero() {
     let res = ssat(1897) / SignedAmount::ZERO;
-    assert!(res.into_result().is_err());
+    assert!(res.to_result().is_err());
 }
 
 #[test]

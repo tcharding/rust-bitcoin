@@ -184,7 +184,7 @@ impl<T> NumOpResult<T> {
     /// Converts this [`NumOpResult`] to a [`Result<T, NumOpError>`].
     #[inline]
     #[allow(clippy::missing_errors_doc)]
-    pub fn into_result(self) -> Result<T, NumOpError> {
+    pub fn to_result(self) -> Result<T, NumOpError> {
         match self {
             Self::Valid(x) => Ok(x),
             Self::Error(e) => Err(e),

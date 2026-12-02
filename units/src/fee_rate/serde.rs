@@ -42,7 +42,7 @@ pub mod as_sat_per_kwu_floor {
         use crate::serde::de::Error;
 
         let sat_per_kwu = u64::deserialize(d)?;
-        FeeRate::from_sat_per_kwu(sat_per_kwu).into_result().map_err(|_| {
+        FeeRate::from_sat_per_kwu(sat_per_kwu).to_result().map_err(|_| {
             let unexpected = serde::de::Unexpected::Unsigned(sat_per_kwu);
             let expected = &"non-negative integer up to 4611686018427387";
             D::Error::invalid_value(unexpected, expected)
@@ -183,7 +183,7 @@ pub mod as_sat_per_vb_floor {
         FeeRate::from_per_vb(
             Amount::from_sat(sat).map_err(|_| serde::de::Error::custom("amount out of range"))?,
         )
-        .into_result()
+        .to_result()
         .map_err(|_| serde::de::Error::custom("fee rate too big for sats/vb"))
     }
 
@@ -323,7 +323,7 @@ pub mod as_sat_per_vb_ceil {
         FeeRate::from_per_vb(
             Amount::from_sat(sat).map_err(|_| serde::de::Error::custom("amount out of range"))?,
         )
-        .into_result()
+        .to_result()
         .map_err(|_| serde::de::Error::custom("fee rate too big for sats/vb"))
     }
 

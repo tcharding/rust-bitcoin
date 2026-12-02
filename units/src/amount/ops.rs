@@ -286,7 +286,7 @@ impl core::iter::Sum<Amount> for NumOpResult<Amount> {
     where
         I: Iterator<Item = Amount>,
     {
-        let result = iter.try_fold(Amount::ZERO, |acc, amount| (acc + amount).into_result());
+        let result = iter.try_fold(Amount::ZERO, |acc, amount| (acc + amount).to_result());
         Self::from_result(result)
     }
 }
@@ -297,7 +297,7 @@ impl<'a> core::iter::Sum<&'a Amount> for NumOpResult<Amount> {
     where
         I: Iterator<Item = &'a Amount>,
     {
-        let result = iter.try_fold(Amount::ZERO, |acc, amount| (acc + amount).into_result());
+        let result = iter.try_fold(Amount::ZERO, |acc, amount| (acc + amount).to_result());
         Self::from_result(result)
     }
 }
@@ -309,7 +309,7 @@ impl core::iter::Sum<Self> for NumOpResult<Amount> {
         I: Iterator<Item = Self>,
     {
         let result =
-            iter.try_fold(Amount::ZERO, |acc, amount| (acc + amount.into_result()?).into_result());
+            iter.try_fold(Amount::ZERO, |acc, amount| (acc + amount.to_result()?).to_result());
         Self::from_result(result)
     }
 }
@@ -320,7 +320,7 @@ impl<'a> core::iter::Sum<&'a Self> for NumOpResult<Amount> {
         I: Iterator<Item = &'a Self>,
     {
         let result =
-            iter.try_fold(Amount::ZERO, |acc, amount| (acc + amount.into_result()?).into_result());
+            iter.try_fold(Amount::ZERO, |acc, amount| (acc + amount.to_result()?).to_result());
         Self::from_result(result)
     }
 }
@@ -331,7 +331,7 @@ impl core::iter::Sum<SignedAmount> for NumOpResult<SignedAmount> {
     where
         I: Iterator<Item = SignedAmount>,
     {
-        let result = iter.try_fold(SignedAmount::ZERO, |acc, amount| (acc + amount).into_result());
+        let result = iter.try_fold(SignedAmount::ZERO, |acc, amount| (acc + amount).to_result());
         Self::from_result(result)
     }
 }
@@ -342,7 +342,7 @@ impl<'a> core::iter::Sum<&'a SignedAmount> for NumOpResult<SignedAmount> {
     where
         I: Iterator<Item = &'a SignedAmount>,
     {
-        let result = iter.try_fold(SignedAmount::ZERO, |acc, amount| (acc + amount).into_result());
+        let result = iter.try_fold(SignedAmount::ZERO, |acc, amount| (acc + amount).to_result());
         Self::from_result(result)
     }
 }
@@ -354,7 +354,7 @@ impl core::iter::Sum<Self> for NumOpResult<SignedAmount> {
         I: Iterator<Item = Self>,
     {
         let result = iter.try_fold(SignedAmount::ZERO, |acc, amount| {
-            (acc + amount.into_result()?).into_result()
+            (acc + amount.to_result()?).to_result()
         });
         Self::from_result(result)
     }
@@ -367,7 +367,7 @@ impl<'a> core::iter::Sum<&'a Self> for NumOpResult<SignedAmount> {
         I: Iterator<Item = &'a Self>,
     {
         let result = iter.try_fold(SignedAmount::ZERO, |acc, amount| {
-            (acc + amount.into_result()?).into_result()
+            (acc + amount.to_result()?).to_result()
         });
         Self::from_result(result)
     }
